@@ -1,111 +1,102 @@
-
 # Ex.No:3(C) ABSTRACTION
 
 ## QUESTION:
-A group of researchers receives mysterious numerical sequences believed to be sent by intelligent alien life. To decode them, scientists have built intelligent SignalAgents that follow abstract processing rules. Each agent listens to the numbers differently.
+Description:
+Create abstract class GameScore with method finalScore().
+Subclasses:
 
-Your task is to create a system where a base abstract class SignalAgent declares:
+ArcadeGame: score = baseScore + (level × 100)
+
+PuzzleGame: score = (attempts ≤ 3) ? 1000 - (attempts × 100) : 500
+
+Input Format:
+
+First line: 1 or 2
+Second line: base, level (or attempts)
+
+Output Format:
+
+Final score (int)
+
+
 
 ## AIM:
-To implement Abstraction in Java by defining an abstract class with abstract methods and providing different implementations in derived subclasses.
+To write a Java program using an abstract class GameScore with subclasses ArcadeGame and PuzzleGame, each implementing its own finalScore() method.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create an abstract class SignalAgent with an abstract method processNumbers(int[]).
-4. Create subclasses SumAgent and AverageAgent that extend the base class and provide method implementations.
-5. Accept a numerical sequence from the user and store it in an array.
-6. Allow the user to select which type of agent to use for processing.
-7. Display the processed result.
-8. End the program.
+1.	Create an abstract class GameScore with an abstract method finalScore().
+2.	Define subclass ArcadeGame where finalScore = baseScore + (level × 100).
+3.	Define subclass PuzzleGame where
+4.	If attempts ≤ 3, score = 1000 - (attempts × 100)
+5.	Else score = 500.
+6.	Take user input for game type and relevant values.
+7.	Display the final score based on game type.
+
+
 
 ## PROGRAM:
  ```
 /*
 Program to implement a Abstraction using Java
-Developed by: Dharini.S
-RegisterNumber:212224040072
+Developed by: HEMANATH S
+Register Number: 212224230094
 */
 ```
 
 ## SOURCE CODE:
-```
+```JAVA
 import java.util.*;
 
-abstract class SignalAgent {
-    abstract int decodeSignal(int[] signal);
+abstract class GameScore {
+    abstract int finalScore();
 }
 
-class PrimeAgent extends SignalAgent {
-    boolean isPrime(int n) {
-        if (n <= 1) return false;
-        for (int i = 2; i * i <= n; i++) {
-            if (n % i == 0)
-                return false;
-        }
-        return true;
+class ArcadeGame extends GameScore {
+    int base, level;
+    ArcadeGame(int base, int level) {
+        this.base = base;
+        this.level = level;
     }
-
-    @Override
-    int decodeSignal(int[] signal) {
-        int sum = 0;
-        for (int num : signal) {
-            if (isPrime(num))
-                sum += num;
-        }
-        return sum;
+    int finalScore() {
+        return base + (level * 100);
     }
 }
 
-class MirrorAgent extends SignalAgent {
-    @Override
-    int decodeSignal(int[] signal) {
-        int n = signal.length;
-        for (int i = 0; i < n / 2; i++) {
-            if (signal[i] != signal[n - 1 - i]) {
-             
-                return -1;
-            }
-        }
-        return 1;
+class PuzzleGame extends GameScore {
+    int attempts;
+    PuzzleGame(int attempts) {
+        this.attempts = attempts;
+    }
+    int finalScore() {
+        if (attempts <= 3)
+            return 1000 - (attempts * 100);
+        else
+            return 500;
     }
 }
 
-public class Main {
+public class prog {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int[] signal = new int[n];
-        for (int i = 0; i < n; i++)
-            signal[i] = sc.nextInt();
         int type = sc.nextInt();
-        
-        SignalAgent agent;
-        
         if (type == 1) {
-            agent = new PrimeAgent();
-            System.out.println(agent.decodeSignal(signal));
+            int base = sc.nextInt();
+            int level = sc.nextInt();
+            ArcadeGame game = new ArcadeGame(base, level);
+            System.out.println(game.finalScore());
         } else if (type == 2) {
-            agent = new MirrorAgent();
-            int result = agent.decodeSignal(signal);
-            if (result == 1)
-                System.out.println("BALANCED");
-            else
-                System.out.println("BROKEN");
+            int attempts = sc.nextInt();
+            PuzzleGame game = new PuzzleGame(attempts);
+            System.out.println(game.finalScore());
         }
     }
 }
 ```
 
-
-
-
-
 ## OUTPUT:
-
-![java33](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/838b2936e04f552789e71372bc8cc875126469d1/19AI307_JAVA(25-26)/Module-03/DAY-3/java33.png)
+<img width="1147" height="386" alt="image" src="https://github.com/user-attachments/assets/4447ae81-3e1b-46a2-91a4-e2ad7316e6a6" />
 
 ## RESULT:
-Thus, the Java program demonstrating Abstraction using an abstract class and derived classes was executed successfully.
+The program successfully demonstrates abstraction and inheritance by computing the final score for different game types using subclass-specific logic.
 
 
