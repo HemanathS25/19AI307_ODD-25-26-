@@ -1,78 +1,60 @@
-
-
 # Ex.No:4(D) DESIGN PATTERN -- ABSTRACT FACTORY
 
 ## QUESTION:
-You are asked to simulate a simple Shape Drawing Tool using the Factory Design Pattern in Java.
-
-You will implement a Shape interface with concrete classes for different shapes (Circle, Square, Rectangle). Using a ShapeFactory, your program will take shape names from user input and draw them accordingly. If the shape is unknown, print an error message.
-
-
+Create a program that sends different types of notifications: "email", "sms", and "push". Use the Factory Pattern to generate the appropriate notification sender and call its notifyUser() method.
 
 ## AIM:
-To write a Java program that implements the Factory Design Pattern to create and draw shapes dynamically based on user input.
+To implement the Factory Design Pattern to send different types of notifications — Email, SMS, and Push.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create a Shape interface containing a draw() method.
-4. Create concrete classes Circle, Square, and Rectangle implementing Shape.
-5. Create a ShapeFactory class with a method getShape(String shapeType).
-6. In the main() method, accept user input for shape type.
-7. Call factory method to get the appropriate object.
-8. Draw the shape or print error if unknown.
-9. Stop the program.
-
+1.	Create a Notification interface with the method notifyUser().
+2.	Implement this interface in classes EmailNotification, SMSNotification, and PushNotification.
+3.	Create a NotificationFactory class to generate objects based on input type.
+4.	In main(), read the notification type and get the corresponding object from the factory.
+5.	Call the notifyUser() method to send the notification.
 
 ## PROGRAM:
  ```
 /*
 Program to implement a Abstract Factory Pattern using Java
-Developed by: Dharini.S
-RegisterNumber:212224040072
+Developed by: HEMANATH S
+Register Number: 212224230094
 */
 ```
 
 ## SOURCE CODE:
-```
+```java
 import java.util.Scanner;
 
-interface Shape {
-    void draw();
+interface Notification {
+    void notifyUser();
 }
 
-class Circle implements Shape {
-    public void draw() {
-        System.out.println("Drawing Circle");
+class EmailNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending Email Notification");
     }
 }
 
-class Square implements Shape {
-    public void draw() {
-        System.out.println("Drawing Square");
+class SMSNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending SMS Notification");
     }
 }
 
-class Rectangle implements Shape {
-    public void draw() {
-        System.out.println("Drawing Rectangle");
+class PushNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending Push Notification");
     }
 }
 
-class ShapeFactory {
-    public Shape getShape(String shapeType) {
-        if (shapeType == null) {
-            return null;
-        }
-        switch (shapeType.toLowerCase()) {
-            case "circle":
-                return new Circle();
-            case "square":
-                return new Square();
-            case "rectangle":
-                return new Rectangle();
-            default:
-                return null;
+class NotificationFactory {
+    public Notification createNotification(String type) {
+        switch(type.toLowerCase()) {
+            case "email": return new EmailNotification();
+            case "sms": return new SMSNotification();
+            case "push": return new PushNotification();
+            default: return null;
         }
     }
 }
@@ -80,34 +62,27 @@ class ShapeFactory {
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        ShapeFactory factory = new ShapeFactory();
+        NotificationFactory factory = new NotificationFactory();
         
-        while (true) {
-            String input = sc.nextLine().trim();
-            if (input.equalsIgnoreCase("exit")) {
-                break;
-            }
-            
-            Shape shape = factory.getShape(input);
-            if (shape != null) {
-                shape.draw();
+        while(true) {
+            String input = sc.nextLine();
+            if(input.equalsIgnoreCase("exit")) break;
+
+            Notification notification = factory.createNotification(input);
+            if(notification != null) {
+                notification.notifyUser();
             } else {
-                System.out.println("Invalid shape: " + input);
+                System.out.println("Invalid notification type: " + input);
             }
         }
+
         sc.close();
     }
 }
+
 ```
-
-
-
-
-
-
 ## OUTPUT:
-
-![java44](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/b628a27d8352a971924fad5b0adffc7f5f8644ba/19AI307_JAVA(25-26)/Module-04/DAY-4/java44.png)
+<img width="1284" height="374" alt="image" src="https://github.com/user-attachments/assets/ea1d8e4c-e2a0-40dc-ac41-02cd410c4c07" />
 
 ## RESULT:
-Thus, the Java program to simulate Shape Drawing using the Factory Design Pattern was successfully implemented and executed.
+The program successfully creates and sends the appropriate type of notification using the Factory Pattern.
