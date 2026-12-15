@@ -1,98 +1,92 @@
-
 # Ex.No:3(D)    INTERFACE 
 
 ## QUESTION:
-Each judge uses different criteria to score fighters. Based on points, the judge will declare “WIN”, “LOSE” or “DRAW”.
+You are programming bots that analyze weather data. Each bot must implement a common interface and give a prediction.
 
-LenientJudge: WIN if diff ≥ 5, DRAW if < 5
 
-StrictJudge: WIN if diff ≥ 10, DRAW if < 10
+ Bot Types:
+
+SunBot: Predicts "HOT" if temperature > 30, else "MODERATE".
+
+RainBot: Predicts "COLD" if temperature < 20, else "WARM".
+
+Input:
+
+temperature
+botType (1 for SunBot, 2 for RainBot)Output:
+Prediction as a string.
+
 ## AIM:
-
+To implement weather prediction using interfaces with two bots — SunBot and RainBot.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create an interface Judge with an abstract method getResult(int fighter1, int fighter2).
-4. Create two classes LenientJudge and StrictJudge implementing the interface and applying different scoring criteria.
-5. Accept points scored by two fighters from the user.
-6. Accept judge type from the user and invoke the respective implementation.
-7. Display the result as WIN, LOSE, or DRAW.
-8.Stop the program.
+1.	Create WeatherBot interface with predict() method.
+2.	Implement SunBot and RainBot classes with different prediction logic.
+3.	Take temperature and botType as input.
+4.	Use the chosen bot to call predict().
+5.	Display the prediction.
 
 ## PROGRAM:
  ```
 /*
 Program to implement a Interface using Java
-Developed by: Dharini.S
-RegisterNumber:212224040072
+Developed by: HEMANATH S
+Register Number: 212224230094
 */
 ```
 
 ## SOURCE CODE:
 ```
-import java.util.*;
+import java.util.Scanner;
 
-interface Judge {
-    String decide(int p1, int p2);
+interface WeatherBot {
+    String predict(int temperature);
 }
 
-class LenientJudge implements Judge {
-    public String decide(int p1, int p2) {
-        int diff = Math.abs(p1 - p2);
-        if (p1 > p2 && diff >= 5)
-            return "WIN";
-        else if (p2 > p1 && diff >= 5)
-            return "LOSE";
-        else
-            return "DRAW";
+class SunBot implements WeatherBot {
+    public String predict(int temperature) {
+        if (temperature > 30) {
+            return "HOT";
+        } else {
+            return "MODERATE";
+        }
     }
 }
 
-class StrictJudge implements Judge {
-    public String decide(int p1, int p2) {
-        int diff = Math.abs(p1 - p2);
-        if (p1 > p2 && diff >= 10)
-            return "WIN";
-        else if (p2 > p1 && diff >= 10)
-            return "LOSE";
-        else
-            return "DRAW";
+class RainBot implements WeatherBot {
+    public String predict(int temperature) {
+        if (temperature < 20) {
+            return "COLD";
+        } else {
+            return "WARM";
+        }
     }
 }
 
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int p1 = sc.nextInt();
-        int p2 = sc.nextInt();
-        int judgeType = sc.nextInt();
+        int temperature = sc.nextInt();
+        int botType = sc.nextInt();
+        WeatherBot bot;
 
-        Judge judge;
-        if (judgeType == 1)
-            judge = new LenientJudge();
-        else if (judgeType == 2)
-            judge = new StrictJudge();
-        else {
-            System.out.println("Invalid judge type");
-            return;
+        if (botType == 1) {
+            bot = new SunBot();
+        } else {
+            bot = new RainBot();
         }
 
-        System.out.println(judge.decide(p1, p2));
+        System.out.println(bot.predict(temperature));
+        sc.close();
     }
 }
 ```
 
-
-
-
-
-
-
 ## OUTPUT:
-![java34](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/564ba08ef73efc7e73a0883948f623cfa5b0ee65/19AI307_JAVA(25-26)/Module-03/DAY-4/java34.png)
+<img width="1148" height="334" alt="image" src="https://github.com/user-attachments/assets/b635390f-88b0-47d2-893e-ab671a5dac52" />
 
 
 ## RESULT:
-Thus, the Java program demonstrating Interface implementation using different judging criteria was executed successfully.
+The program predicts weather conditions using interface implementation and method overriding.
+
 
