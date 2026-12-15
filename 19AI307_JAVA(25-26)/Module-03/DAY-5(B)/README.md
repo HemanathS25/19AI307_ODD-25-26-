@@ -1,63 +1,56 @@
-
 # Ex.No:3(F) WRAPPER CLASS
 
 ## QUESTION:
-Find the largest digit in a number using wrapper class methods.
+Write a Java program to convert a string to an integer using a wrapper class and perform addition.
 
 ## AIM:
-To write a Java program to find the largest digit in a given number using Wrapper Class methods.
+To convert string inputs into integers using the wrapper class and perform addition.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Read the number from the user.
-4. Convert the number to a string using wrapper class Integer.toString().
-5. Traverse each character, convert it back to an integer using Character.getNumericValue().
-6. Compare digits and store the largest digit.
-7. Display the largest digit.
-8. Stop the program.
+1.	Read two numbers as strings.
+2.	Convert them to integers using Integer.parseInt().
+3.	Add the two integers.
+4.	Display the sum.
 
 ## PROGRAM:
  ```
 /*
 Program to implement a Wrapper Class using Java
-Developed by: Dharini.S
-RegisterNumber:212224040072
-*/
+Developed by: HEMANATH S
+Register Number: 212224230094
 ```
 
 ## SOURCE CODE:
-```
+```java
 import java.util.Scanner;
 
-public class LargestDigit {
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String input = sc.nextLine(); 
+        Scanner scanner = new Scanner(System.in);
 
-        int largest = 0;
+        String str1 = scanner.next();
 
-        for (int i = 0; i < input.length(); i++) 
-        {
-            int digit = Character.getNumericValue(input.charAt(i));
-            if (digit > largest) {
-                largest = digit;
-            }
+        String str2 = scanner.next();
+
+        scanner.close();
+
+        try {
+            int num1 = Integer.parseInt(str1);
+            int num2 = Integer.parseInt(str2);
+
+
+            int sum = num1 + num2;
+            System.out.println("Sum = " + sum);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a valid number.");
         }
-
-        System.out.println("The largest digit is: " + largest);
-        sc.close();
     }
 }
 ```
-
-
-
 ## OUTPUT:
-
-![java36](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/81caee57fce6fff987403423e665ea8f13ba347d/19AI307_JAVA(25-26)/Module-03/DAY-5(B)/java36.png)
+<img width="1223" height="414" alt="image" src="https://github.com/user-attachments/assets/899591cc-4837-4c4d-9693-94fdcade6361" />
 
 ## RESULT:
-Thus, the program to find the largest digit in a number using Wrapper Class methods was successfully executed.
+The program successfully converts strings to integers and displays their sum.
 
 
