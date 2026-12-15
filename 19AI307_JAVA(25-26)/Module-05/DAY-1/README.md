@@ -1,54 +1,45 @@
-# Ex.No:5(A) INPUTSTREAMREADER 
+# Ex.No:5(A) INPUT STREAM READER 
 
 ## QUESTION:
 Write a Java program to write characters to a file using FileWriter.
 
-
-
 ## AIM:
-To write a Java program that writes character data into a text file using the FileWriter class.
+To write character data into a file using the FileWriter class in Java.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create a FileWriter object and specify the filename.
-4. Write characters to the file using the write() method.
-5. Close the FileWriter to save the data.
-6. End the program.
-
-
-
+1.	Import java.io.FileWriter and java.io.IOException.
+2.	Take user input using Scanner.
+3.	Create a FileWriter object with the desired file name.
+4.	Use write() method to write text into the file.
+5.	Close the FileWriter and handle exceptions using try-catch.
 
 ## PROGRAM:
  ```
 /*
 Program to implement a InputStreamReader using Java
-Developed by: SARANYA AV
-RegisterNumber: 212224040297
+Developed by: HEMANATH S
+Register Number: 212224230094
 */
 ```
 
 ## SOURCE CODE:
-```
+```java
 import java.io.*;
-import java.util.Scanner;
 
-public class FileWriterExampleUserInput {
+public class FileWriteExample {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
         try {
-            String fileName = sc.nextLine();
-            String content = sc.nextLine();
-            FileWriter fw = new FileWriter(fileName);
+            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            String filename = br.readLine();
+            String content = br.readLine();
+
+            FileWriter fw = new FileWriter(filename);
             fw.write(content);
             fw.close();
 
             System.out.println("File written successfully.");
         } catch (IOException e) {
-            System.out.println("Error writing to file: " + e.getMessage());
-        } finally {
-            sc.close();
+            System.out.println("An error occurred.");
         }
     }
 }
@@ -56,12 +47,10 @@ public class FileWriterExampleUserInput {
 
 
 
-
-
-
 ## OUTPUT:
-
-![java51](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/a9261fe7fb8a08b278b91f6a1a979055f59755dc/19AI307_JAVA(25-26)/Module-05/DAY-1/java51.png)
+<img width="1239" height="395" alt="image" src="https://github.com/user-attachments/assets/f1eb5219-05ab-4882-990c-ab044ebd6ca8" />
 
 ## RESULT:
-Thus, the Java program to write characters to a file using FileWriter was successfully executed and verified.
+The program successfully writes the entered text into output.txt using FileWriter.
+
+
