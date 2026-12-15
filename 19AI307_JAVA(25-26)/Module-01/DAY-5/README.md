@@ -1,63 +1,57 @@
 # Ex.No:1(E) STRINGS AND MATH FUNCTION
 
 ## QUESTION:
+Write a Java program to compare two strings.
 
-Write a Java program to calculate the power of a given number.
 
 
 ## AIM:
-To write a Java program to compute the power of a number using the Math.pow() function in Java.
+To write a Java program that accepts two strings as input and compares them using the .equals() method to check if they are identical.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Read the base value from the user.
-4. Read the exponent value from the user.
-5. Use the Math.pow(base, exponent) function to calculate the power.
-6. Display the result.
-7. Stop the program.
+1. Begin the program and initialize the Scanner object to read input.
+
+2. Declare two String variables (s1, s2) and accept their values from the user.
+
+3. Use the condition if(s1.equals(s2)) to compare the content of both strings.
+
+4. If the condition is true, print the message "Strings are equal."
+
+5. If the condition is false (inside the else block), print "Strings are not equal."
+
 
 ## PROGRAM:
  ```
 /*
 Program to implement a Strings and Math Function using Java
-Developed by: Dharini.S
-RegisterNumber: 212224040072
+Developed by: HEMANATH S
+RegisterNumber: 212224230094
 */
 ```
 
 ## SOURCE CODE:
-
-```
+```java
 import java.util.*;
-
-public class PowerCalculation {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        double base = sc.nextDouble();
-        double exponent = sc.nextDouble();
-        double result = Math.pow(base, exponent);
-
-        System.out.println(base + " raised to the power of " + exponent + " is: " + result);
+public class Main{
+    public static void main(String args[]){
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.next(),s2=sc.next();
+        if(s1.equals(s2)){
+            System.out.println("Strings are equal.");
+        }
+        else
+        {
+            System.out.println("Strings are not equal.");
+        }
+        
     }
 }
-
 ```
 
-
-
-
-
 ## OUTPUT:
-![Screenshot 2025-11-17 002442](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/48e3a0e8c1eaa81a22e732def7d6ac38d8c6d9ba/19AI307_JAVA(25-26)/Module-01/DAY-5/Screenshot%202025-11-17%20002442.png)
-
+<img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/dcea1147-b3c3-4810-acba-dd9f69870b25" />
 
 ## RESULT:
-Thus, the Java program to calculate the power of a given number using Math function was successfully executed.
 
-
-
-
-
-
+Thus the program that reads two strings and compares them is executed successfully.
 
