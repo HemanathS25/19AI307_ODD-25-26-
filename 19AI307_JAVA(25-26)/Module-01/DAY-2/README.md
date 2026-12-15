@@ -44,8 +44,8 @@ To write a Java program that uses conditional statements to determine the state 
  ```
 /*
 Program to implement a conditional statement using Java
-Developed by: Dharini.S
-RegisterNumber: 212224040072
+Developed by: HEMANATH S
+Register Number: 212224230094
 */
 ```
 
@@ -72,13 +72,8 @@ public class Demo
 ```
 
 ## OUTPUT:
-<img width="486" height="294" alt="Screenshot 2025-11-14 101547" src="https://github.com/user-attachments/assets/a64529b4-061c-436d-8ea4-55157b6e41b9" />
 
-
-
-
+<img width=35% src="https://github.com/user-attachments/assets/a64529b4-061c-436d-8ea4-55157b6e41b9" />
 
 ## RESULT:
 Thus, the Java program to implement conditional statements for the haunted house lighting system was successfully executed.
-
-
