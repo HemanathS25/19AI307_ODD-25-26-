@@ -1,26 +1,17 @@
-
 # Ex.No:5(B) SERIALIZATION AND DESERIALIZATION 
 
 ## QUESTION:
 Write a Java program to read a string from the user, compress it in memory using ByteArrayOutputStream + GZIPOutputStream, and then decompress it back using ByteArrayInputStream + GZIPInputStream.
 
-
 ## AIM:
-
-To write a Java program that reads a string from the user, compresses it using GZIP compression, and then decompresses it back to its original form.
+To demonstrate string compression and decompression using ByteArrayOutputStream, GZIPOutputStream, ByteArrayInputStream, and GZIPInputStream.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Read a string from the user using Scanner.
-4. Create a ByteArrayOutputStream object to hold compressed data.
-5. Wrap it with GZIPOutputStream and write the user string into it to perform compression.
-6. Convert compressed data into a byte array.
-7. Create a ByteArrayInputStream object using the compressed byte array.
-8. Wrap it with GZIPInputStream to decompress the content.
-9. Read decompressed bytes and convert them back into the original string.
-10. Display original, compressed size, and decompressed results.
-11. End the program.
+1.	Read a string from the user.
+2.	Create a ByteArrayOutputStream and wrap it in a GZIPOutputStream to compress the string.
+3.	Convert the compressed output to a byte array.
+4.	Use ByteArrayInputStream and GZIPInputStream to decompress the byte array back to the original string.
+5.	Display both compressed size and decompressed string.
 
 
 
@@ -30,13 +21,13 @@ To write a Java program that reads a string from the user, compresses it using G
  ```
 /*
 Program to implement a Serialization and Deserialization using Java
-Developed by: Dharini.S
-RegisterNumber:212224040072
+Developed by: HEMANATH S
+Register Number: 212224230094
 */
 ```
 
 ## SOURCE CODE:
-```
+```java
 import java.io.*;
 import java.util.Scanner;
 import java.util.zip.GZIPOutputStream;
@@ -75,27 +66,20 @@ public class GZIPMemoryExample {
             System.out.println("\nDecompressed string:");
             System.out.println(decompressed.toString());
 
-            br.close();
-            gzipIn.close();
-            bais.close();
-
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
-        } finally {
-            scanner.close();
         }
+
+        scanner.close();
     }
 }
 ```
 
-
-
-
-
-
 ## OUTPUT:
-![java52](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/4629176025934c52170b68fd2b511f5724754685/19AI307_JAVA(25-26)/Module-05/DAY-2/java52.png)
+<img width="1271" height="577" alt="image" src="https://github.com/user-attachments/assets/ec980f76-7dcd-46aa-8c14-33fe5d578589" />
 
 
 ## RESULT:
-Thus, the Java program to compress and decompress a string using ByteArrayOutputStream, GZIPOutputStream, ByteArrayInputStream, and GZIPInputStream was successfully implemented and executed.
+The program successfully compresses and decompresses a string in memory using GZIP streams, showing reduced data size and restoring the original text accurately.
+
+
