@@ -1,92 +1,83 @@
-
-
-
 # Ex.No:5(E) MULTITHREADING -SYNCHRONIZATION
 
 ## QUESTION:
+Use a thread pool to calculate and print the square of each number from input.
 
-Read N numbers from the user, use a fixed thread pool (size 3) to compute the sum of each number multiplied by 2. Return results in the same order.
+Input :
+
+3 2 4 5
+Output:
+
+Square: 4
+
+Square: 16
+
+Square: 25
+
 
 ## AIM:
-To write a Java program that uses a Fixed Thread Pool to process a set of numbers concurrently and demonstrates synchronization by maintaining the order of results.
-
+To write a Java program that calculates and prints the square of n input numbers using a Thread Pool (ExecutorService).
 ## ALGORITHM :
+1. Start the program and import the necessary java.util and java.util.concurrent packages.
 
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Read total number of tasks (T) from the user.
-4. Read T numbers and store them in a list.
-5. Create a FixedThreadPool of size 3 using Executors.newFixedThreadPool(3).
-6. Submit tasks to multiply each number by 2 using Callable.
-7. Keep the Future objects returned from each task to retain order.
-8. Retrieve results using future.get() in the same order they were submitted.
-9. Display final results.
-10. Shutdown executor service.
-11. End the program.
+2. Initialize a Scanner object to read input from the user.
 
+3. Read an integer n which represents the count of numbers to be processed.
 
+4. Create a thread pool using Executors.newSingleThreadExecutor().
 
+5. Loop n times: Read the next integer from the input.
 
+6. Define a Runnable task using a lambda expression that calculates the square of the number and prints it.
+
+7. Shutdown the executor service to free up resources and close the scanner.
 
 ## PROGRAM:
  ```
 /*
 Program to implement a Synchronization concept using Java
-Developed by: Dharini.S
-RegisterNumber:212224040072
+Developed by: HEMANATH S
+Register Number: 212224230094
 */
 ```
 
 ## SOURCE CODE:
-```
-import java.util.*;
-import java.util.concurrent.*;
+```java
+import java.util.Scanner;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-public class FixedThreadPoolExample {
+public class SquareCalculator {
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        
-        int T = sc.nextInt();
-        List<Integer> numbers = new ArrayList<>();
-        
-        for (int i = 0; i < T; i++) {
-            numbers.add(sc.nextInt());
-        }
-        ExecutorService executor = Executors.newFixedThreadPool(3);
-        List<Future<Integer>> results = new ArrayList<>();
-        for (int num : numbers) {
-            Future<Integer> result = executor.submit(() -> num * 2);
-            results.add(result);
-        }
-        for (Future<Integer> res : results) {
-            try {
-                System.out.println("Result: " + res.get());
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+
+        for (int i = 0; i < n; i++) {
+            final int numberToSquare = scanner.nextInt();
+
+            Runnable task = () -> {
+                int square = numberToSquare * numberToSquare;
+                System.out.println("Square: " + square);
+            };
+
+            executor.submit(task);
         }
 
         executor.shutdown();
-        sc.close();
+        scanner.close();
     }
 }
 ```
 
-
-
-
-
-
-
 ## OUTPUT:
-![java55](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/c2055b9ef022dad36843a4845adf77e1cc993e4d/19AI307_JAVA(25-26)/Module-05/DAY-5/java55.png)
+<img width="405" height="454" alt="image" src="https://github.com/user-attachments/assets/f7711603-99de-46a9-a22e-bcbd6af72d9f" />
 
 
 ## RESULT:
-Thus, the Java program using multithreading with synchronization and a fixed thread pool to compute values and preserve output order was successfully implemented and executed.
-
-
-
+The program was executed successfully as the squares of the numbers were calculated using a thread pool and printed to the console.
 
 
 
