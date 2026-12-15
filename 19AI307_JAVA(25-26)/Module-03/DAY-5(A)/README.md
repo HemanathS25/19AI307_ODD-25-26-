@@ -3,57 +3,65 @@
 ## QUESTION:
 Write a Java program to create an inner class and access it from the outer class.
 
-
 ## AIM:
-To write a Java program that demonstrates the use of an Inner Class and how it can be accessed from the Outer Class
+To demonstrate accessing an inner class from an outer class in Java.
 
 ## ALGORITHM :
-1.	Start the program.
-2.	Import the necessary package 'java.util'
-3.	Create an outer class.
-4. Inside the outer class, declare and define an inner class.
-5. Create an object of the outer class.
-6. Using the outer class object, create an object of the inner class.
-7. Call a method of the inner class through its object.
-8. Display the output.
-9. Stop the program.
+1.	Create an outer class with a private variable.
+2.	Define an inner class inside it with a method to access the outer variable.
+3.	In main(), create an object of the outer class.
+4.	Use it to create an object of the inner class.
+5.	Call the inner class method.
 
 ## PROGRAM:
  ```
 /*
 Program to implement a InnerClass using Java
-Developed by: Dharini.S
-RegisterNumber:212224040072
+Developed by: HEMANATH S
+Register Number: 212224230094
 */
 ```
 
 ## SOURCE CODE:
-```
+```java
 import java.util.Scanner;
 
-public class OuterClass 
-{
-    class InnerClass
-    {
-        void displayMessage(String name)
-        {
+class OuterClass {
+    String name;
+
+    OuterClass(String name) {
+        this.name = name;
+    }
+
+    void display() {
+        InnerClass inner = new InnerClass();
+        inner.showMessage();
+    }
+
+    class InnerClass {
+        void showMessage() {
             System.out.println("Hello, " + name + "! This message is from the Inner Class.");
         }
     }
+}
 
+public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String name = sc.nextLine();
-        OuterClass outer = new OuterClass();          
-        OuterClass.InnerClass inner = outer.new InnerClass(); 
-        inner.displayMessage(name); 
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("");
+        String input = scanner.next();
+        scanner.close();
+
+        OuterClass outer = new OuterClass(input);
+        outer.display();
     }
 }
 ```
-## OUTPUT:
 
-![java35](https://github.com/ABINAYA-27-76/19AI307_ODD-25-26-/blob/056a3e4c1367cee76213b9fd31b087383b53c8b0/19AI307_JAVA(25-26)/Module-03/DAY-5(A)/java35.png)
+## OUTPUT:
+<img width="1223" height="347" alt="image" src="https://github.com/user-attachments/assets/3a4a3b07-7cc7-4e68-877e-4bb04d3aab6d" />
 
 ## RESULT:
-Thus, the Java program to implement an Inner Class and access it from the Outer Class was successfully executed.
+The program successfully accesses and prints data from the inner class using the outer class.
+
 
